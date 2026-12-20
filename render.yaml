@@ -1,0 +1,45 @@
+# Render Blueprint for rocketmart.lol. DEPLOY.md explains every step.
+# Render reads this file when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: rocketmart
+    runtime: node
+    region: oregon            # can't be changed later. frankfurt, ohio, virginia and singapore also work
+    plan: 0.5c-512mb          # a paid instance: Render only gives disks to paid services
+    buildCommand: npm install # there's nothing to install, but Render wants a build command
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeployTrigger: commit # every push to GitHub goes live
+    # All data (the database and uploaded pictures) lives in ./data, which is this disk.
+    # One disk means one copy of the site, and a few seconds of downtime on each deploy.
+    disk:
+      name: rocketmart-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    domains:
+      - rocketmart.lol        # Render adds www.rocketmart.lol and sends it here
+    envVars:
+      - key: SITE_URL
+        value: https://rocketmart.lol
+      - key: TRUST_PROXY
+        value: "1"
+      # Render asks for these when you create the Blueprint. Keep them secret.
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      # Crypto payments. They can stay empty until you have a NOWPayments account.
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+      - key: NOWPAYMENTS_EMAIL
+        sync: false
+      - key: NOWPAYMENTS_PASSWORD
+        sync: false
+      - key: NOWPAYMENTS_2FA_SECRET
+        sync: false
