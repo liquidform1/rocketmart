@@ -1,0 +1,51 @@
+// rocketmart.lol configuration. Every value can also be set as an environment variable.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+// Secrets go in a file called .env next to this one (see .env.example). Values already set in the environment win.
+try { process.loadEnvFile(path.join(root, '.env')); } catch { /* no .env file */ }
+const env = process.env;
+
+
+export default {
+  siteName: env.SITE_NAME || 'rocketmart.lol',
+  currency: '$',
+  siteUrl: (env.SITE_URL || 'https://rocketmart.lol').replace(/\/+$/, ''), // used in link previews
+  root,
+
+  host: env.HOST || '0.0.0.0', // set HOST=127.0.0.1 in .env to keep it to your own computer
+  port: Number(env.PORT) || 4600,
+
+  dataDir: env.DATA_DIR || path.join(root, 'data'),
+  dbPath: env.DB_PATH || path.join(env.DATA_DIR || path.join(root, 'data'), 'market.sqlite'),
+
+  // Set to 1 when the site sits behind an HTTPS proxy (Render, Nginx, Cloudflare).
+  trustProxy: env.TRUST_PROXY === '1',
+
+  // Crypto payments (lib/crypto.js). NOWPayments holds the money. Without an API key, crypto is switched off.
+  nowpayments: {
+    url: (env.NOWPAYMENTS_URL || 'https://api.nowpayments.io/v1').replace(/\/+$/, ''),
+    key: env.NOWPAYMENTS_API_KEY || '',
+    email: env.NOWPAYMENTS_EMAIL || '', // these two are only needed to send money
+    password: env.NOWPAYMENTS_PASSWORD || '',
+    // The secret behind the authenticator app of the NOWPayments account. With it, small withdrawals go out on their own.
+    totp: (env.NOWPAYMENTS_2FA_SECRET || '').replace(/\s/g, '').toUpperCase(),
+  },
+  // Sign in with Google. Make a "Web application" OAuth client at https://console.cloud.google.com/apis/credentials
+  // with the redirect URI <your site>/auth/google/callback. Without both values the Google button is hidden.
+  google: {
+    id: env.GOOGLE_CLIENT_ID || '',
+    secret: env.GOOGLE_CLIENT_SECRET || '',
+    authUrl: env.GOOGLE_AUTH_URL || 'https://accounts.google.com/o/oauth2/v2/auth',
+    tokenUrl: env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token',
+  },
+  // Gmail addresses that become admin when they sign in, separated by commas. Yours, at least.
+  adminEmails: (env.ADMIN_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean),
+  // Where the site's own fees go. Only changeable here, so nobody who gets into an admin account can swap them.
+  wallets: {
+    btc: 'bc1qc64chuqw53xpm7t0ngg4m9qq2vxjekhpen6u4j',
+    eth: '0xbA36733dF904a8b7A773565F8FDA0f81afc2922F',
+    sol: 'FbPPsSeCUmuK6427h8q86jbizXE2uowzWbH89mr5tKAQ',
+  },
+};

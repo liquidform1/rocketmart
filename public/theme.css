@@ -1,0 +1,199 @@
+/* Colors, background and the box shape. The colors come from the logo: blue, white and dark navy,
+   plus yellow for the main buttons. Every box is a product card: white, navy outline, navy band with the name. */
+:root{
+  --navy:#0b1b4d; --round:14px; --ease:cubic-bezier(.22,.8,.3,1);
+  --bg:#fff; --soft:#2450cf; --line:rgb(255 255 255/.3); --field:var(--navy); --text:#fff; --muted:#e6eeff;
+  --blue:#fff; --blue-dark:#ffe27a; --btn:#ffcc29; --btn-dark:#ffd95c; --good:#9dffc6; --bad:#ffe3e0; --warn:#ffe27a;
+}
+html{background:#2a59e0}
+/* On short pages the main part grows, so the footer stays at the bottom of the window. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main.wrap{flex:1 0 auto;width:100%}
+.sky{background:linear-gradient(#2f62ea,#1c46c2)}
+
+/* White surfaces: dark text, and links and states that are readable on white */
+.topbar,.calc,.panel,.panel-fold[open],dialog,.part,table,.filters,.cover,.person,.profile,.bid,.now,.card,.tile,.figures>div,
+.two>section,.offer-form>div,.terms.details,.terms.side,main>.narrow,main>div.text,.product>div:first-child,.inbox a,.reviews li,.events,.thread li,.cover-note,
+input,select,textarea,.picker,.suggest,.flash,.btn.plain{
+  --soft:#e7edfb; --line:#d3dbee; --text:var(--navy); --muted:#4a5a86; --blue:#1d44d8; --blue-dark:#0b1b4d;
+  --good:#0a7540; --bad:#b4231c; --warn:#875700; color:var(--text);color-scheme:light}
+
+/* Header */
+.topbar{border:0;border-bottom:2px solid var(--navy);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.topbar .brand .brand-name{height:21px}
+.topbar .brand img:first-child{height:52px;margin:-4px 0 0 -10px} /* the hat sticks out on the left and on top */
+.nav-search input{border-color:#a9b6d6;background:#fff}
+
+.count{border-radius:4px;background:#c9264d}
+
+/* Buttons and fields */
+.btn{border:2px solid var(--navy);border-radius:9px;color:var(--navy);box-shadow:none}
+.btn:hover,.topbar nav a.btn,.topbar nav a.btn:hover,.topbar nav a.btn:active{border-color:var(--navy);color:var(--navy)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.plain{background:#fff;border-color:var(--navy);color:var(--navy)}
+.btn.plain:hover{background:var(--soft);color:var(--navy)}
+input,select,textarea,.picker-button{border-width:2px;border-color:#8796bf;border-radius:9px}
+::placeholder{color:#5f6d95}
+input[type=checkbox],input[type=radio]{accent-color:#1d44d8}
+::file-selector-button{border:0;border-radius:6px;padding:4px 10px;background:var(--navy);color:#fff;cursor:pointer}
+.picker-list,.suggest{border:2px solid var(--navy);border-radius:10px;color:var(--text)}
+.picker-option,.suggest a{border-radius:6px}
+.picker img,.thumb,.face,.inbox img,.person>img,.tile-icon,.game-icon{border-radius:6px}
+:focus-visible{outline-color:#ffcc29}
+input:focus,select:focus,textarea:focus,.picker-button:focus-visible{outline-color:#1d44d8}
+
+/* The box itself */
+.calc,.panel,.panel-fold[open],dialog,.part,table,.filters,.cover,.person,.profile,.bid,.now,.flash,.card,.tile,.figures>div,
+.two>section,.offer-form>div,.terms.details,.terms.side,main>.narrow,main>div.text,.product>div:first-child,.inbox a,.reviews li,.events,.thread li,.cover-note{
+  border:2px solid var(--navy);border-radius:var(--round);background:#fff}
+.calc,.panel,.panel-fold[open],dialog,.two>section,.offer-form>div,main>.narrow,main>div.text,.product>div:first-child{padding:22px}
+
+/* ...with the name in a band on top */
+.calc>h2,.panel>h2,.two>section>h2,main>.narrow>h1:first-child,main>.narrow>h2:first-child,main>div.text>h1:first-child,.panel-fold[open]>summary{
+  margin:-22px -22px 20px;padding:12px 22px;border-radius:12px 12px 0 0;background:var(--navy);color:#fff;font-size:1.1rem;font-weight:600;line-height:1.35}
+main>.narrow>h1:first-child,main>div.text>h1:first-child{font-size:1.3rem}
+main>div.text{max-width:760px}
+.part{display:block;margin-bottom:28px;padding:0;overflow:hidden}
+.part>:first-child{--blue:#fff;--blue-dark:#ffe27a;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:12px 22px;background:var(--navy);color:#fff}
+.part h2{font-size:1.1rem}
+.part>div:first-child>h2{margin:0}
+.part>:last-child{padding:20px 22px}
+.faq details:last-child{border:0}
+
+/* ...or small, above a number */
+.figures,.figures.four{gap:16px;margin-bottom:28px}
+.figures>div{overflow:hidden}
+.figures dt{padding:7px 16px;background:var(--navy);color:#fff}
+.figures dd{padding:12px 16px}
+
+/* Products, games and categories */
+.card-name{background:var(--navy);color:#fff;transition:background-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--navy);color:var(--navy)}
+.card:hover .card-name,.card:focus-visible .card-name{background:#1d44d8}
+.card,.card-art img{border-radius:var(--round)}
+.tiles,.tiles:not(.part *){grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border:0}
+.tile:hover{background:var(--soft);color:var(--navy)}
+.tile:hover .tile-icon{transform:none}
+.part>.tiles:last-child{gap:2px;padding:12px}
+.part .tile{padding:10px;border:0;border-radius:8px}
+.tile-icon{width:40px;height:40px}
+.part>.tiles.kinds{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kinds .tile{flex-direction:column;gap:8px;text-align:center}
+.photo{border:2px solid var(--navy);border-radius:10px;background:var(--soft)}
+.art{overflow:hidden}
+.thumb{border:0}
+.block{border:0;padding:12px 0}
+
+/* Every icon has a black stroke. The Naro icons have no straight edges, so theirs follows their shape. */
+img[src^="/assets/icons/"]{filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
+img[src^="/icons/user/"]{border:2px solid #000;border-radius:5px}
+/* Game icons have a black stroke wherever they are. */
+img[src^="/icons/game/"]{border:2px solid #000;border-radius:5px}
+.card-art img[src^="/icons/game/"]{border-width:3px;border-radius:var(--round)}
+.tile-icon[src^="/icons/game/"],.game-icon{border-radius:8px}
+.thumb.art,.photo.art{border:2px solid #000}
+.art img[src^="/icons/game/"]{border:0;border-radius:0}
+
+/* Tables */
+table{border-collapse:separate;border-spacing:0}
+th,td,th:last-child,td:last-child{padding:11px 18px}
+thead th{border:0;background:var(--navy);color:#fff}
+thead th:not(:last-child){box-shadow:1px 0 var(--navy)} /* covers hairline gaps between the cells */
+thead th:first-child{border-radius:12px 0 0}
+thead th:last-child{border-radius:0 12px 0 0}
+thead th:only-child{border-radius:12px 12px 0 0}
+tbody tr:last-child>td{border-bottom:0}
+
+/* Menus inside pages */
+.subnav,.tabs{gap:4px;border:0}
+.subnav a,.tabs a,.tabs a.active{padding:7px 13px;border:0;border-radius:8px;color:#fff}
+.subnav a:hover,.tabs a:hover{background:rgb(11 27 77/.35);color:#fff}
+.subnav a.active,.tabs a.active{background:var(--navy);color:#fff}
+.filters{padding:12px}
+
+/* Everything else */
+.flash{padding:12px 18px}
+.flash.success{background:#d6f5e2;color:#0a4628}
+.flash.error{background:#ffe1dd;color:#7c1512}
+.cover,.person,.profile,.now,.terms.side,.events,.cover-note{padding:16px 20px}
+.cover{color:var(--muted)}
+.product .person,.product .reviews li{border-color:transparent;background:var(--soft)}
+.details>div:first-child,.events li:first-child{border-top:0}
+.terms.details{padding:6px 20px}
+.terms.details>div:last-child{border-bottom:0}
+.bid,.reviews li{margin-bottom:12px;padding:16px 20px}
+.inbox a{margin-bottom:10px;padding:13px 18px}
+.inbox a:hover{background:var(--soft)}
+.thread li,.thread li.staff,.thread li.staff+li,#thread li:first-child{margin:0 44px 10px 0;padding:11px 16px;border:2px solid var(--navy);border-radius:var(--round)}
+.thread li.me{margin:0 0 10px 44px;background:var(--soft)}
+.thread li.staff{background:#fff3cc}
+.secret pre{border:2px solid var(--navy);border-radius:10px;color:var(--navy)}
+.offer-form,.two{gap:24px}
+.two{margin-bottom:28px}
+.foot{border:0;background:var(--navy);color:#c9d5f5}
+dialog::backdrop{background:rgb(11 27 77/.65)}
+
+/* Loading screen: the logo icon floating, with the text below it. */
+.floating{text-align:center}
+.floating img{display:block;width:110px;height:110px;margin:0 auto}
+.floating p{margin:26px 0 0;font-size:1.6rem;line-height:1.2}
+.loading .floating img{animation:floating .8s ease-in-out infinite alternate}
+@keyframes floating{from{transform:translateY(8px)}to{transform:translateY(-12px)}}
+
+/* Front page */
+.hero h1{max-width:none;margin-bottom:8px;font-size:2.1rem}
+.intro.hero{display:block;margin:12px 0 36px}
+.intro.hero>div>p{margin-bottom:20px}
+.hero-search{max-width:680px}
+.two .steps{padding-left:20px}
+.two .more{margin:16px 0 0}
+
+/* Motion: only things that open, close or get pressed. The sliding itself is in app.js. */
+@keyframes slide-down{from{opacity:0;transform:translateY(-14px)}}
+@keyframes fade{from{opacity:0}}
+main:not(.calm)>.flash{animation:slide-down .3s var(--ease) backwards}
+.picker-list,.suggest{clip-path:inset(0 0 0 0 round 10px);transition:clip-path .24s var(--ease),opacity .2s,display .24s allow-discrete}
+.picker-list[hidden],.suggest[hidden]{clip-path:inset(0 0 100% 0 round 10px);opacity:0;pointer-events:none}
+.picker.up .picker-list[hidden]{clip-path:inset(100% 0 0 0 round 10px)}
+@starting-style{
+  .picker-list,.suggest{clip-path:inset(0 0 100% 0 round 10px);opacity:0}
+  .picker.up .picker-list{clip-path:inset(100% 0 0 0 round 10px)}
+}
+.picker-button::after{transition:transform .24s}
+.picker-button[aria-expanded=true]::after{transform:translateY(4px) rotate(225deg)}
+dialog{animation:slide-down .24s var(--ease)}
+dialog::backdrop{animation:fade .24s}
+dialog.leaving{opacity:0;transform:translateY(-14px);transition:opacity .18s,transform .18s}
+dialog.leaving::backdrop{opacity:0;transition:opacity .18s}
+.btn,.subnav a,.tabs a,.topbar nav a,.inbox a,.tile,.picker-option{transition:background-color .15s,color .15s}
+
+
+@media (max-width:980px){
+  .topbar .wrap{position:relative;padding-top:8px;padding-bottom:8px}
+  .topbar .brand-name{position:absolute;left:50%;top:19px;transform:translateX(-50%)} /* the middle, between the icon and Menu */
+  form.funds{flex-wrap:wrap}
+  .tiles,.tiles:not(.part *){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .calc,.panel,.panel-fold[open],dialog,.two>section,.offer-form>div,main>.narrow,main>div.text,.product>div:first-child{padding:18px}
+  .calc>h2,.panel>h2,.two>section>h2,main>.narrow>h1:first-child,main>.narrow>h2:first-child,main>div.text>h1:first-child,.panel-fold[open]>summary{margin:-18px -18px 18px;padding:11px 18px}
+  .part>:first-child{padding:11px 18px}
+  .part>:last-child{padding:16px 18px}
+  .part>.tiles:last-child{padding:8px}
+  .tiles,.tiles:not(.part *){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .part>.tiles.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .part .tile{padding:9px 8px}
+  .hero h1{font-size:1.7rem}
+  .stack tr{padding:14px 18px}
+  .stack tbody tr:last-child{border-bottom:0}
+  .stack td,.stack td.r,.stack td:last-child{padding:2px 0}
+  .thread li{margin-right:20px}
+}
+@media print{.topbar,.foot,.crumb,[data-print]{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after,::backdrop{animation:none!important;transition:none!important}
+}
+
+/* Big 16:9 screens (1080p and up): use more of the width and slightly larger type, so the site isn't a narrow strip. */
+@media (min-width:1500px){html{font-size:106.25%}.wrap{max-width:1300px}}
+@media (min-width:1800px){html{font-size:112.5%}.wrap{max-width:1440px}}
